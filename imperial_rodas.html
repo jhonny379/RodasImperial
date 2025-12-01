@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imperial Rodas - Pneus Agrícolas 100% Novos</title>
+
+    <!-- Fonte e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #e67e22;
+            --primary-dark: #d35400;
+            --secondary: #1a2332;
+            --accent: #25D366;
+            --bg-light: #f5f5f5;
+            --text-main: #333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            max-width: 160px;
+            height: auto;
+            border-radius: 4px;
+        }
+        .whatsapp-header-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-header-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+            background: #20ba5a;
+        }
+
+        /* Hero */
+        .hero {
+            background: radial-gradient(circle at top, #e67e22, #d35400);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .hero h2 { font-size: 1.5rem; font-weight: 400; margin-bottom: 25px; }
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .hero-feature {
+            background: rgba(255,255,255,0.15);
+            padding: 15px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Container & Titles */
+        .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: 0; left: 50%;
+            transform: translateX(-50%); width: 80px; height: 4px;
+            background: var(--primary); border-radius: 2px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.12); }
+        .product-image {
+            width: 100%; height: 250px; object-fit: contain;
+            margin-bottom: 15px; border-radius: 8px; background: #fff;
+        }
+        .product-title {
+            font-size: 1.3rem; color: var(--primary-dark);
+            margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+        }
+        .product-specs { list-style: none; margin-bottom: 15px; font-size: 0.9rem; flex-grow: 1; }
+        .product-specs li {
+            padding: 5px 0; border-bottom: 1px solid #eee;
+            display: flex; gap: 8px;
+        }
+        .product-specs li:before { content: '✓'; color: var(--accent); font-weight: bold; }
+
+        .brands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
+        .brand-card { position: relative; background: white; border-radius: 12px; padding: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; }
+        .brand-image { width: 100%; height: 120px; object-fit: contain; }
+        .brand-number { position: absolute; top: 10px; left: 10px; background: var(--primary); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .brand-inline { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; }
+        .brand-inline img { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        
+
+        .price-box {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; padding: 15px; border-radius: 8px;
+            text-align: center; margin: 15px 0;
+        }
+        .old-price { text-decoration: line-through; font-size: 0.9rem; opacity: 0.8; }
+        .new-price { font-size: 1.8rem; font-weight: 700; }
+
+        .whatsapp-btn {
+            display: block; background: var(--accent); color: white;
+            padding: 12px; border-radius: 50px; text-align: center;
+            font-weight: bold; transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-btn:hover { background: #20ba5a; transform: scale(1.02); }
+
+        /* No Remold */
+        .no-remold {
+            background: #c0392b; color: white; padding: 50px 20px; text-align: center;
+        }
+        .comparison-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; max-width: 1000px; margin: 30px auto 0;
+        }
+        .comparison-item {
+            background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .testimonial-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1px solid #eee; }
+        .stars { color: #f39c12; margin-bottom: 10px; }
+        .testimonial-text { color: #444; font-size: 0.98rem; line-height: 1.6; }
+        .testimonial-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .testimonial-avatar { width: 44px; height: 44px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .testimonial-photo { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .testimonial-meta { font-size: 0.8rem; color: #777; }
+        .verified { display: inline-flex; align-items: center; gap: 6px; background: #eaf6ff; color: #0b6fbf; font-weight: 600; border: 1px solid #cfe8ff; border-radius: 999px; padding: 4px 10px; margin-top: 6px; }
+
+        /* Footer & Floating */
+        footer { background: var(--secondary); color: white; text-align: center; padding: 20px; }
+        .floating-whatsapp {
+            position: fixed; bottom: 25px; right: 25px;
+            background: var(--accent); color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 4px 15px rgba(37,211,102,0.5);
+            z-index: 999; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="777.jpg" alt="Imperial Rodas" class="logo">
+            </div>
+            <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20um%20vendedor." class="whatsapp-header-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Fale Conosco
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>🔥 IMPERIAL RODAS 🔥</h1>
+        <h2>PNEUS 100% NOVOS, GARANTIDOS E COM O MELHOR PREÇO</h2>
+        <p style="font-weight: bold; margin-bottom: 20px;">SEM REMOLD. SEM RISCO. SEM PAPO FURADO.</p>
+
+        <div class="hero-features">
+            <div class="hero-feature"><i class="fas fa-shield-alt"></i> Estrutura Reforçada</div>
+            <div class="hero-feature"><i class="fas fa-certificate"></i> Garantia Real</div>
+            <div class="hero-feature"><i class="fas fa-file-invoice"></i> Nota Fiscal</div>
+            <div class="hero-feature"><i class="fas fa-tag"></i> Preço de Lote</div>
+        </div>
+    </section>
+
+    
+
+    <!-- Produtos -->
+    <section class="container" id="produtos">
+        <h2 class="section-title">🚜 LINHA AGRÍCOLA PREMIUM</h2>
+
+        <div class="products-grid">
+
+            <!-- Maggion 14.9-28 -->
+            <div class="product-card">
+                <img src="01.jpg" alt="Maggion 14.9-28" class="product-image" loading="lazy">
+                <h3 class="product-title">🔴 Maggion 14.9-28</h3>
+                <div class="brand-inline"><img src="01.jpg" alt="Maggion"/></div>
+                <ul class="product-specs">
+                    <li><strong>Construção:</strong> Diagonal (Nylon)</li>
+                    <li><strong>Lonas:</strong> 8 PR – aguenta peso</li>
+                    <li><strong>Sulco:</strong> Profundo, tração forte</li>
+                    <li><strong>Uso:</strong> Tratores 75 a 95 cv</li>
+                </ul>
+                <div class="price-box">
+                    <div class="old-price">De R$ 3.200</div>
+                    <div class="new-price">R$ 1.590</div>
+                </div>
+                <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pneu%20*Maggion%2014.9-28*%20por%20R%24%201.590" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+
+            <!-- Goodyear 18.4-30 -->
+            <div class="product-card">
+                <img src="02.jpg" alt="Goodyear 18.4-30" class="product-image" loading="lazy">
+                <h3 class="product-title">🔴 Goodyear 18.4-30</h3>
+                <div class="brand-inline"><img src="02.jpg" alt="Goodyear"/></div>
+                <ul class="product-specs">
+                    <li><strong>Estrutura:</strong> Nylon reforçado</li>
+                    <li><strong>Lonas:</strong> 8 a 10 PR</li>
+                    <li><strong>Desenho:</strong> Direcional R1 (Barro/Lama)</li>
+                    <li><strong>Índice de carga:</strong> Alto</li>
+                </ul>
+                <div class="price-box">
+                    <div class="old-price">De R$ 4.800</div>
+                    <div class="new-price">R$ 1.999,99</div>
+                </div>
+                <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pneu%20*Goodyear%2018.4-30*%20por%20R%24%201.999%2C99" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+
+            <!-- Firestone 16.9-30 -->
+            <div class="product-card">
+                <img src="03.jpg" alt="Firestone 16.9-30" class="product-image" loading="lazy">
+                <h3 class="product-title">🔴 Firestone 16.9-30</h3>
+                <div class="brand-inline"><img src="03.jpg" alt="Firestone"/></div>
+                <ul class="product-specs">
+                    <li><strong>Construção:</strong> Nylon com reforço lateral</li>
+                    <li><strong>Lonas:</strong> 10 PR – muito robusto</li>
+                    <li><strong>Vida útil:</strong> Longa, desgaste uniforme</li>
+                    <li><strong>Benefício:</strong> Força em subida</li>
+                </ul>
+                <div class="price-box">
+                    <div class="old-price">De R$ 5.200</div>
+                    <div class="new-price">R$ 2.199</div>
+                </div>
+                <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pneu%20*Firestone%2016.9-30*%20por%20R%24%202.199" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+
+            <!-- Pirelli 13.6-28 -->
+            <div class="product-card">
+                <img src="04.jpg" alt="Pirelli 13.6-28" class="product-image" loading="lazy">
+                <h3 class="product-title">🔴 Pirelli 13.6-28</h3>
+                <div class="brand-inline"><img src="04.jpg" alt="Pirelli"/></div>
+                <ul class="product-specs">
+                    <li><strong>Construção:</strong> Diagonal (Nylon)</li>
+                    <li><strong>Lonas:</strong> 8 PR</li>
+                    <li><strong>Banda:</strong> Ampla, mais conforto</li>
+                    <li><strong>Economia:</strong> Reduz consumo de diesel</li>
+                </ul>
+                <div class="price-box">
+                    <div class="old-price">De R$ 2.950</div>
+                    <div class="new-price">R$ 1.399</div>
+                </div>
+                <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pneu%20*Pirelli%2013.6-28*%20por%20R%24%201.399" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+
+            <!-- BKT 18.4-34 -->
+            <div class="product-card">
+                <img src="05.jpg" alt="BKT 18.4-34" class="product-image" loading="lazy">
+                <h3 class="product-title">🔴 BKT 18.4-34</h3>
+                <div class="brand-inline"><img src="05.jpg" alt="BKT"/></div>
+                <ul class="product-specs">
+                    <li><strong>Construção:</strong> Extra reforçada</li>
+                    <li><strong>Lonas:</strong> 10 a 12 PR (Super Forte)</li>
+                    <li><strong>Sulco:</strong> R1-H (Alta profundidade)</li>
+                    <li><strong>Uso:</strong> Serviços severos</li>
+                </ul>
+                <div class="price-box">
+                    <div class="old-price">De R$ 5.800</div>
+                    <div class="new-price">R$ 2.599</div>
+                </div>
+                <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pneu%20*BKT%2018.4-34*%20por%20R%24%202.599" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+
+            <!-- Maggion 12.4-24 -->
+            <div class="product-card">
+                <img src="06.jpg" alt="Maggion 12.4-24" class="product-image" loading="lazy">
+                <h3 class="product-title">🔴 Maggion 12.4-24</h3>
+                <div class="brand-inline"><img src="06.jpg" alt="Maggion"/></div>
+                <ul class="product-specs">
+                    <li><strong>Lonas:</strong> 8 PR</li>
+                    <li><strong>Desenho:</strong> Tração forte</li>
+                    <li><strong>Foco:</strong> Custo-benefício</li>
+                    <li><strong>Uso:</strong> Tratores menores</li>
+                </ul>
+                <div class="price-box">
+                    <div class="old-price">De R$ 2.350</div>
+                    <div class="new-price">R$ 1.099,99</div>
+                </div>
+                <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pneu%20*Maggion%2012.4-24*%20por%20R%24%201.099%2C99" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- No Remold -->
+    <section class="no-remold">
+        <h2>🚫 AQUI É REGRA: NUNCA TRABALHAMOS COM REMOLD</h2>
+        <p>Remold engana no preço, mas cobra caro no serviço.</p>
+        <div class="comparison-grid">
+            <div class="comparison-item"><i class="fas fa-times-circle"></i> Estoura fácil</div>
+            <div class="comparison-item"><i class="fas fa-times-circle"></i> Esquenta muito</div>
+            <div class="comparison-item"><i class="fas fa-times-circle"></i> Perde tração</div>
+            <div class="comparison-item"><i class="fas fa-times-circle"></i> Não aguenta peso</div>
+        </div>
+        <p style="margin-top: 30px; font-weight: bold;">Na Imperial Rodas é Pneu 100% NOVO com Nota Fiscal.</p>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="container">
+        <h2 class="section-title">💬 DEPOIMENTOS REAIS</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-header">
+                    <img src="20.jpg" alt="Cliente 1" class="testimonial-photo">
+                    <div>
+                        <h4>José Carlos</h4>
+                        <p class="testimonial-meta">Produtor Rural • GO • Compra 11/2025</p>
+                        <span class="verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">Comprei o par para o trator da lavoura de milho. Puxou firme na terra molhada, sem patinar. Veio com nota fiscal e garantia, instalação sem dor de cabeça. Recomendo.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-header">
+                    <img src="21.jpg" alt="Cliente 2" class="testimonial-photo">
+                    <div>
+                        <h4>Márcia Ribeiro</h4>
+                        <p class="testimonial-meta">Mecânica • MG • Compra para cliente</p>
+                        <span class="verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">Modelo com carcaça reforçada e borracha firme. Após montagem e teste de rodagem, entreguei com NF e o cliente ficou satisfeito pela tração e estabilidade. Voltarei a comprar.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-header">
+                    <img src="22.jpg" alt="Cliente 3" class="testimonial-photo">
+                    <div>
+                        <h4>Antônio Ferreira</h4>
+                        <p class="testimonial-meta">Agricultor • PR • Entrega rápida</p>
+                        <span class="verified"><i class="fas fa-check-circle"></i> Verificado</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">Recebi rápido, tudo novo e pesado como tem que ser. No serviço diário não esquenta e o desgaste está uniforme. Preço justo e atendimento pelo WhatsApp funcionando.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Imperial Rodas - Todos os direitos reservados</p>
+        <p>WhatsApp: (11) 94863-6186</p>
+    </footer>
+
+    <!-- Floating Button -->
+    <a href="https://wa.me/5511948636186?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
